@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Anda bisa menempatkan ini setelah @tailwind base; @tailwind components; @tailwind utilities; */
+
+/* Global Glassmorphism Base Styles for containers */
+.glass-container {
+    background: rgba(255, 255, 255, 0.1); /* Latar belakang transparan dasar */
+    backdrop-filter: blur(12px); /* Efek blur dasar */
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 24px; /* Sudut membulat dasar */
+    border: 1px solid rgba(255, 255, 255, 0.15); /* Border tipis dasar */
+    box-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.2); /* Bayangan dasar */
+    overflow: hidden; /* Mencegah konten keluar */
+}
+
+/* Specific Glassmorphism for Welcome Page's Main Card (dengan efek 3D) */
+.welcome-main-card {
+    padding-top: 3.5rem; /* Padding spesifik untuk kartu welcome */
+    padding-bottom: 3.5rem;
+    transform: perspective(1000px) rotateY(-5deg); /* Efek 3D */
+    transition: transform 0.5s ease; /* Transisi untuk efek hover */
+}
+.welcome-main-card:hover {
+    transform: perspective(1000px) rotateY(0deg); /* Lurus saat di-hover */
+}
+
+/* Main title specific to Welcome Page */
+.main-title {
+    font-family: 'Orbitron', sans-serif; /* Font futuristik untuk judul */
+    text-shadow: 0px 0px 15px rgba(255, 255, 255, 0.6), 0px 0px 25px rgba(0, 255, 255, 0.4); /* Efek neon glow */
+    letter-spacing: -1px; /* Jarak antar huruf sedikit rapat */
+    line-height: 1; /* Pastikan line-height sangat rapat untuk judul besar */
+}
+
+/* Global Input Field Styles for Glassmorphism (digunakan di login, forgot-password, absensi-hari-ini) */
+.glass-input {
+    background-color: rgba(255, 255, 255, 0.05) !important; /* Latar belakang semi-transparan */
+    border: 1px solid rgba(255, 255, 255, 0.2) !important; /* Border lebih terang */
+    color: #fff !important; /* Warna teks putih */
+    border-radius: 0.5rem !important; /* Sudut membulat untuk input */
+    padding: 0.75rem 1rem !important; /* Sesuaikan padding */
+}
+.glass-input::placeholder { /* Warna teks placeholder */
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+.glass-input:focus {
+    border-color: #6366f1 !important; /* Indigo-600 untuk fokus */
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.5) !important; /* Efek fokus */
+    background-color: rgba(255, 255, 255, 0.1) !important; /* Sedikit lebih buram saat fokus */
+}
+
+/* Global Background Image Class */
+.dpmptsp-bg {
+    background-image: url('{{ asset("images/dpmptsp_kediri_bg.png") }}');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Global Overlay Class (digunakan dengan background gambar) */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Overlay gelap */
+    z-index: -1;
+}
+
+/* App Layout Header Glassmorphism */
+.app-header-glass {
+    background: rgba(255, 255, 255, 0.1); /* Latar belakang semi-transparan */
+    backdrop-filter: blur(8px); /* Efek blur */
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Bayangan halus */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Absensi Hari Ini Specific Styles (Glass Card, Form Inputs, Button, Table) */
+.glass-card { /* Digunakan untuk kartu utama di absensi-hari-ini */
+    background: rgba(255, 255, 255, 0.2); /* Lebih solid, tapi tetap transparan */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.2);
+}
+
+.glass-form-input {
+    background-color: rgba(255, 255, 255, 0.15) !important;
+    border: 1px solid rgba(255, 255, 255, 0.4) !important;
+    color: #fff !important;
+    border-radius: 0.5rem !important;
+    padding: 0.5rem 0.75rem !important;
+}
+.glass-form-input::placeholder {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+.glass-form-input:focus {
+    border-color: #6366f1 !important;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.5) !important;
+    background-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.glass-button-show {
+    background: linear-gradient(145deg, #4ade80, #16a34a);
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    color: #fff;
+    padding: 0.6rem 1.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+.glass-button-show:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.glass-table {
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    border-radius: 12px;
+}
+.glass-table thead th {
+    background-color: rgba(255, 255, 255, 0.25);
+    color: #fff;
+    font-weight: 600;
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+.glass-table tbody tr {
+    background-color: rgba(255, 255, 255, 0.1);
+    transition: background-color 0.2s ease;
+}
+.glass-table tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+.glass-table tbody td {
+    color: #fff;
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+.glass-table tbody tr:last-child td {
+    border-bottom: none;
+}
+.glass-table a {
+    color: #60a5fa;
+    text-decoration: none;
+}
+.glass-table a:hover {
+    text-decoration: underline;
+}
+/* Tambahan untuk Dashboard Admin */
+.clock-display {
+    font-family: 'Orbitron', sans-serif; /* Menggunakan font futuristik yang sama */
+    text-shadow: 0px 0px 10px rgba(0, 255, 255, 0.5), 0px 0px 20px rgba(0, 255, 255, 0.3); /* Efek glow biru-cyan */
+}
